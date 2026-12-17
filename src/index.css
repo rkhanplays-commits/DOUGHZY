@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-butter-cream: #EEDAB5;
+  --color-butter-light: #F5E6CA;
+  --color-butter-warm: #E4CB9E;
+  --color-deep-chocolate: #362323;
+  --color-dusty-cocoa: #855B5B;
+  --color-dusty-cocoa-dark: #6E4949;
+  --color-soft-taupe: #B4ADAD;
+  --color-warm-grey: #6D6666;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #EEDAB5;
+    color: #362323;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: #EEDAB5;
+    color: #362323;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #855B5B;
+    color: #EEDAB5;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-handwritten {
+  font-family: "Caveat", cursive;
+}
+
+.text-balance-headline {
+  text-wrap: balance;
+}

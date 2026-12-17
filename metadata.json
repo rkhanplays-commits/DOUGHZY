@@ -1,0 +1,6 @@
+{
+  "name": "DOUGHZY — A Little Cookie Obsession",
+  "description": "A warm, homemade independent cookie boutique — freshly baked, irresistibly gooey, and made with a whole lot of chocolate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
