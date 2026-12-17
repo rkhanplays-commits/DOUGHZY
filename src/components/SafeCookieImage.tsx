@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MiniCookieIcon } from './HandDrawnAccents';
 
 interface SafeCookieImageProps {
@@ -6,6 +6,15 @@ interface SafeCookieImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  priority?: boolean;
+  sizes?: string;
+  width?: number;
+  height?: number;
+}
+
+function getOptimizedStem(src: string): string | null {
+  const match = src.match(/^(?:\/src\/assets\/images|\/assets\/aistudio)\/([^/]+)\.(?:jpg|jpeg|png)$/i);
+  return match ? match[1] : null;
 }
 
 export const SafeCookieImage: React.FC<SafeCookieImageProps> = ({
@@ -13,8 +22,13 @@ export const SafeCookieImage: React.FC<SafeCookieImageProps> = ({
   alt,
   className = 'w-full h-full object-cover',
   fallbackTitle = 'DOUGHZY Fresh Bake',
+  priority = false,
+  sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px',
+  width = 800,
+  height = 600,
 }) => {
   const [failed, setFailed] = useState(false);
+  const stem = useMemo(() => getOptimizedStem(src), [src]);
 
   if (failed) {
     return (
@@ -30,14 +44,31 @@ export const SafeCookieImage: React.FC<SafeCookieImageProps> = ({
     );
   }
 
+  const imgProps = {
+    src,
+    alt,
+    width,
+    height,
+    referrerPolicy: 'no-referrer' as const,
+    onError: () => setFailed(true),
+    className,
+    loading: priority ? ('eager' as const) : ('lazy' as const),
+    decoding: priority ? ('sync' as const) : ('async' as const),
+    fetchPriority: priority ? ('high' as const) : ('low' as const),
+  };
+
+  if (!stem) {
+    return <img {...imgProps} />;
+  }
+
+  const avifSrcSet = `/assets/optimized/${stem}-480.avif 480w, /assets/optimized/${stem}-800.avif 800w`;
+  const webpSrcSet = `/assets/optimized/${stem}-480.webp 480w, /assets/optimized/${stem}-800.webp 800w`;
+
   return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={className}
-      loading="lazy"
-    />
+    <picture className="block w-full h-full">
+      <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+      <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+      <img {...imgProps} />
+    </picture>
   );
 };

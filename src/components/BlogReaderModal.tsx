@@ -154,27 +154,35 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
           {/* Prev / Next Article Switcher */}
           <footer className="pt-6 border-t border-[#B4ADAD]/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             {prevArticle ? (
-              <button
-                type="button"
-                onClick={() => onSelectArticle(prevArticle)}
+              <a
+                href={`/journal/${prevArticle.slug}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onSelectArticle(prevArticle);
+                }}
                 className="inline-flex items-center gap-2 text-left text-xs font-semibold text-[#362323] hover:text-[#855B5B] transition-colors cursor-pointer py-2"
               >
                 <ArrowLeft className="w-4 h-4 shrink-0" />
                 <span className="line-clamp-1">Previous: {prevArticle.title}</span>
-              </button>
+              </a>
             ) : (
               <span />
             )}
 
             {nextArticle && (
-              <button
-                type="button"
-                onClick={() => onSelectArticle(nextArticle)}
+              <a
+                href={`/journal/${nextArticle.slug}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onSelectArticle(nextArticle);
+                }}
                 className="inline-flex items-center justify-end gap-2 text-right text-xs font-semibold text-[#855B5B] hover:text-[#362323] transition-colors cursor-pointer py-2"
               >
                 <span className="line-clamp-1">Next: {nextArticle.title}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
-              </button>
+              </a>
             )}
           </footer>
         </article>

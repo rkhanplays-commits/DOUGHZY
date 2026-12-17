@@ -3,9 +3,16 @@ import { MiniCookieIcon } from './HandDrawnAccents';
 
 interface FooterProps {
   onOpenInquiry: () => void;
+  onNavigate: (path: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenInquiry, onNavigate }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
+
   return (
     <footer className="bg-[#EEDAB5] text-[#362323] border-t border-[#B4ADAD]/70 pt-14 pb-10">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
@@ -13,7 +20,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
           {/* Brand Lockup */}
           <div className="space-y-2">
             <a
-              href="#home"
+              href="/"
+              aria-label="DOUGHZY cookie boutique home"
+              onClick={(e) => handleLinkClick(e, '/')}
               className="inline-flex items-center gap-2.5 font-serif-editorial italic font-bold text-3xl text-[#362323]"
             >
               <span>DOUGHZY</span>
@@ -29,31 +38,42 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
             aria-label="Footer Navigation"
             className="flex flex-wrap items-center gap-6 sm:gap-8 text-sm font-medium text-[#362323]/85"
           >
-            <button
-              type="button"
-              onClick={onOpenInquiry}
-              className="hover:text-[#855B5B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              Instagram
-            </button>
-            <button
-              type="button"
-              onClick={onOpenInquiry}
-              className="hover:text-[#855B5B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              Contact
-            </button>
             <a
-              href="#our-cookies"
-              className="hover:text-[#855B5B] transition-colors whitespace-nowrap shrink-0"
+              href="/contact"
+              aria-label="View DOUGHZY Instagram handle @doughzy.cookies"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onOpenInquiry();
+              }}
+              className="hover:text-[#855B5B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              Our Cookies
+              Instagram (@doughzy.cookies)
             </a>
             <a
-              href="#journal"
+              href="/contact"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onOpenInquiry();
+              }}
+              className="hover:text-[#855B5B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Contact Bakehouse
+            </a>
+            <a
+              href="/our-cookies"
+              onClick={(e) => handleLinkClick(e, '/our-cookies')}
               className="hover:text-[#855B5B] transition-colors whitespace-nowrap shrink-0"
             >
-              Journal
+              Our Cookie Menu
+            </a>
+            <a
+              href="/journal"
+              onClick={(e) => handleLinkClick(e, '/journal')}
+              className="hover:text-[#855B5B] transition-colors whitespace-nowrap shrink-0"
+            >
+              Cookie Journal
             </a>
           </nav>
         </div>

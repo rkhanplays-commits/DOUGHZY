@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { COOKIE_COLLECTION, CookieFilterGroup, CookieItem } from '../data/cookies';
 import { SafeCookieImage } from './SafeCookieImage';
-import { CookiePortraitIllustration } from './CookiePortraitIllustration';
 import { DoodleStar } from './HandDrawnAccents';
 
 interface CookieMenuSectionProps {
@@ -80,19 +79,12 @@ export const CookieMenuSection: React.FC<CookieMenuSectionProps> = ({ onSelectCo
             >
               {/* Visual Frame: 4:3 uniform aspect */}
               <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E] mb-4">
-                {cookie.image ? (
-                  <SafeCookieImage
-                    src={cookie.image}
-                    alt={`${cookie.name} freshly baked cookie`}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    fallbackTitle={cookie.name}
-                  />
-                ) : (
-                  <CookiePortraitIllustration
-                    variant={cookie.illustrationVariant!}
-                    title={cookie.name}
-                  />
-                )}
+                <SafeCookieImage
+                  src={cookie.image}
+                  alt={cookie.imageAlt}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  fallbackTitle={cookie.name}
+                />
               </div>
 
               {/* Unboxed Metadata Line (Zero Pill Boxes) */}
@@ -118,13 +110,17 @@ export const CookieMenuSection: React.FC<CookieMenuSectionProps> = ({ onSelectCo
                 <span className="font-handwritten text-base text-[#6D6666]">
                   small-batch bake
                 </span>
-                <button
-                  type="button"
-                  onClick={() => onSelectCookie(cookie)}
+                <a
+                  href={`/our-cookies/${cookie.id}`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onSelectCookie(cookie);
+                  }}
                   className="text-xs font-semibold text-[#855B5B] hover:text-[#362323] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#855B5B]"
                 >
-                  Tasting notes →
-                </button>
+                  Tasting notes <span className="sr-only">for {cookie.name}</span>→
+                </a>
               </div>
             </article>
           ))}

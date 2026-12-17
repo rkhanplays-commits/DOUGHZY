@@ -37,9 +37,10 @@ export const ExperienceSection: React.FC = () => {
             <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
               <SafeCookieImage
                 src={EXPERIENCE_POUR_IMAGE}
-                alt="Melted dark chocolate being drizzled over a kraft box of assorted freshly baked cookies and cookie dough scoops"
+                alt="Spoon drizzling melted dark chocolate over an open box of assorted cookies"
                 className="w-full h-full object-cover"
                 fallbackTitle="Assorted Cookie Box & Chocolate Drizzle"
+                sizes="(max-width: 768px) 92vw, 660px"
               />
             </div>
             <figcaption className="mt-3.5 px-1 flex items-center justify-between gap-4">
@@ -59,7 +60,7 @@ export const ExperienceSection: React.FC = () => {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
                 <SafeCookieImage
                   src={NUTELLA_STUFFED_IMAGE}
-                  alt="Warm stuffed cookie being broken in half revealing a molten chocolate hazelnut centre"
+                  alt="Hand lifting half of a warm cookie oozing molten hazelnut chocolate cream"
                   className="w-full h-full object-cover"
                   fallbackTitle="Broken Warm Cookie"
                 />
@@ -97,7 +98,7 @@ export const ExperienceSection: React.FC = () => {
             <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
               <SafeCookieImage
                 src={STORY_IMAGE}
-                alt="Freshly baked cookies cooling on parchment paper with melted chocolate bowl"
+                alt="Chocolate chunk cookies resting on parchment paper beside a spoon of chocolate"
                 className="w-full h-full object-cover"
                 fallbackTitle="Fresh Out of the Oven"
               />
@@ -111,7 +112,7 @@ export const ExperienceSection: React.FC = () => {
             <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
               <SafeCookieImage
                 src={DOUBLE_FUDGE_IMAGE}
-                alt="Double chocolate fudgy cookie split open on parchment paper"
+                alt="Broken double chocolate cookie showing gooey dark fudge crumbs on parchment"
                 className="w-full h-full object-cover"
                 fallbackTitle="Double Chocolate Fudgy"
               />
@@ -125,7 +126,7 @@ export const ExperienceSection: React.FC = () => {
             <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
               <SafeCookieImage
                 src={HERO_IMAGE}
-                alt="Stack of warm cookies on a handmade ceramic plate"
+                alt="Warm chocolate chip cookies stacked beside a melted chocolate centre"
                 className="w-full h-full object-cover"
                 fallbackTitle="Stacked & Ready"
               />

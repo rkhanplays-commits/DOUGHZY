@@ -2,7 +2,7 @@ import {
   BROWN_BUTTER_IMAGE,
   DOUBLE_FUDGE_IMAGE,
   EXPERIENCE_POUR_IMAGE,
-} from './cookies';
+} from './cookies.ts';
 
 export interface ArticleSection {
   heading: string;
@@ -22,6 +22,7 @@ export interface BlogArticle {
   excerpt: string;
   coverImage: string;
   coverAlt: string;
+  ctaLabel: string;
   featuredCookies: string[];
   handwrittenNote: string;
   intro: string[];
@@ -42,7 +43,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Every cookie boutique has a signature heartbeat. For DOUGHZY, it starts with butter simmering in a heavy pan until it smells like toasted hazelnuts, transforming our Brown Butter Chocolate Chip and Single Serve Cookies into pure golden comfort.',
     coverImage: BROWN_BUTTER_IMAGE,
-    coverAlt: 'Thick golden brown butter chocolate chip cookie with melted dark chocolate pools and flaky sea salt',
+    coverAlt: 'Brown butter chocolate chip cookie with glossy dark chocolate and sea salt',
+    ctaLabel: 'Read brown butter cookie story',
     featuredCookies: ['Brown Butter Chocolate Chip', 'Single Serve Cookie', 'Salted Caramel Cookie'],
     handwrittenNote: 'Toasted butter changes everything ♡',
     intro: [
@@ -89,7 +91,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Some days call for golden brown sugar, and other days demand unapologetic chocolate in every layer. Here is how we craft our Double Chocolate Fudgy, Nutella Stuffed Cookie, Triple Chocolate, and Brookie favourites.',
     coverImage: DOUBLE_FUDGE_IMAGE,
-    coverAlt: 'Double Chocolate Fudgy cookie broken in half showing rich molten dark chocolate interior',
+    coverAlt: 'Broken dark chocolate cookie revealing a soft fudgy centre on parchment',
+    ctaLabel: 'Read molten chocolate & brookie guide',
     featuredCookies: [
       'Double Chocolate Fudgy',
       'Nutella Stuffed Cookie',
@@ -141,7 +144,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'An independent cookie boutique should feel like a cosy patisserie crossed with a home kitchen. Step behind our counter to see how beloved café desserts inspire Red Velvet, Tiramisu, Biscoff, and Strawberry Cheesecake cookies.',
     coverImage: EXPERIENCE_POUR_IMAGE,
-    coverAlt: 'Melted dark chocolate drizzled over an assortment box of freshly baked red velvet, caramel, and chocolate cookies',
+    coverAlt: 'Open bakery box of assorted cookies drizzled with melted dark chocolate',
+    ctaLabel: 'Read cookie boutique flavour story',
     featuredCookies: [
       'Red Velvet Cookie',
       'Tiramisu Cookie',

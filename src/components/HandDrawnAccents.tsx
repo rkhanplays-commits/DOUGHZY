@@ -142,3 +142,56 @@ export const LargeBittenCookieIllustration: React.FC<AccentProps> = ({
     <circle cx="95" cy="34" r="1.7" fill="currentColor" opacity="0.6" />
   </svg>
 );
+
+export const CrumbledCookieIllustration: React.FC<AccentProps> = ({
+  className = 'w-28 h-28',
+}) => (
+  <svg
+    viewBox="0 0 130 110"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    {/* Left cookie half */}
+    <path
+      d="M54 18C34 19 18 34 17 53C16 72 29 88 47 92L54 74L49 58L57 41L54 18Z"
+      fill="#E4CB9E"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Right cookie half (tilted slightly apart) */}
+    <path
+      d="M72 20L76 42L68 58L74 75L68 92C88 91 105 76 107 56C108.5 38 93 21 72 20Z"
+      fill="#E4CB9E"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Chocolate chips on left half */}
+    <circle cx="35" cy="39" r="4" fill="#855B5B" />
+    <circle cx="31" cy="60" r="3.4" fill="currentColor" opacity="0.85" />
+    <circle cx="43" cy="75" r="4.2" fill="#855B5B" />
+    {/* Chocolate chips on right half */}
+    <circle cx="88" cy="38" r="3.8" fill="currentColor" opacity="0.85" />
+    <circle cx="93" cy="61" r="4.4" fill="#855B5B" />
+    <circle cx="80" cy="78" r="3.3" fill="currentColor" opacity="0.85" />
+    {/* Fallen cookie crumbs */}
+    <path
+      d="M60 88L64 93L57 95L60 88Z"
+      fill="#E4CB9E"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
+    />
+    <circle cx="62" cy="62" r="2.1" fill="#855B5B" />
+    <circle cx="52" cy="98" r="1.8" fill="currentColor" opacity="0.7" />
+    <circle cx="71" cy="99" r="2.2" fill="#855B5B" opacity="0.85" />
+    <circle cx="114" cy="83" r="1.7" fill="currentColor" opacity="0.6" />
+    <circle cx="14" cy="82" r="1.6" fill="#855B5B" opacity="0.7" />
+  </svg>
+);
+

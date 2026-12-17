@@ -94,13 +94,17 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectArticle }) => 
                 <span className="font-handwritten text-lg text-[#855B5B] truncate">
                   {article.handwrittenNote}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => onSelectArticle(article)}
+                <a
+                  href={`/journal/${article.slug}`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onSelectArticle(article);
+                  }}
                   className="text-xs font-semibold text-[#855B5B] hover:text-[#362323] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#855B5B]"
                 >
-                  Read article →
-                </button>
+                  {article.ctaLabel} →
+                </a>
               </div>
             </article>
           ))}
@@ -135,13 +139,17 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectArticle }) => 
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => onSelectArticle(activeArticle)}
+            <a
+              href={`/journal/${activeArticle.slug}`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onSelectArticle(activeArticle);
+              }}
               className="text-xs font-semibold text-[#855B5B] hover:text-[#362323] underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
-              Open full-screen reader →
-            </button>
+              {activeArticle.ctaLabel} in reader →
+            </a>
           </div>
 
           <article className="max-w-3xl mx-auto space-y-6">

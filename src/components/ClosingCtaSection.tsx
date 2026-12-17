@@ -31,13 +31,18 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({ onOpenInqu
           We&apos;ve got just the thing.
         </p>
 
-        <button
-          type="button"
-          onClick={onOpenInquiry}
+        <a
+          href="/contact"
+          aria-label="Contact DOUGHZY cookie boutique and view bakehouse hours"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            onOpenInquiry();
+          }}
           className="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-[#855B5B] text-[#EEDAB5] text-sm font-semibold tracking-wider hover:bg-[#EEDAB5] hover:text-[#362323] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EEDAB5]"
         >
           LET&apos;S GET COOKIE-ING
-        </button>
+        </a>
       </div>
     </section>
   );

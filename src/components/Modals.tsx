@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Check, Copy, Instagram, Mail, MapPin, X } from 'lucide-react';
 import { CookieItem } from '../data/cookies';
 import { SafeCookieImage } from './SafeCookieImage';
-import { CookiePortraitIllustration } from './CookiePortraitIllustration';
 import { DoodleHeart, MiniCookieIcon } from './HandDrawnAccents';
 
 interface CookieTastingModalProps {
@@ -44,19 +43,12 @@ export const CookieTastingModal: React.FC<CookieTastingModalProps> = ({ cookie, 
         </button>
 
         <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E] mb-5">
-          {cookie.image ? (
-            <SafeCookieImage
-              src={cookie.image}
-              alt={cookie.name}
-              className="w-full h-full object-cover"
-              fallbackTitle={cookie.name}
-            />
-          ) : (
-            <CookiePortraitIllustration
-              variant={cookie.illustrationVariant!}
-              title={cookie.name}
-            />
-          )}
+          <SafeCookieImage
+            src={cookie.image}
+            alt={cookie.imageAlt}
+            className="w-full h-full object-cover"
+            fallbackTitle={cookie.name}
+          />
         </div>
 
         <div className="flex items-center justify-between gap-4 text-xs font-semibold tracking-[0.14em] uppercase text-[#855B5B] mb-1.5">
@@ -97,7 +89,7 @@ export const CookieTastingModal: React.FC<CookieTastingModalProps> = ({ cookie, 
             onClick={onClose}
             className="px-4 py-2 rounded-lg bg-[#855B5B] text-[#EEDAB5] text-xs font-semibold hover:bg-[#362323] transition-colors cursor-pointer"
           >
-            Back to Menu
+            Back to Cookie Menu
           </button>
         </div>
       </div>
@@ -182,25 +174,34 @@ export const BakehouseInquiryModal: React.FC<BakehouseInquiryModalProps> = ({
               <Mail className="w-4 h-4 text-[#855B5B] shrink-0" />
               <div className="min-w-0">
                 <p className="text-[11px] uppercase tracking-[0.12em] text-[#6D6666]">Email</p>
-                <p className="text-sm font-semibold text-[#362323] truncate">
+                <a
+                  href="mailto:hello@doughzy.cookies"
+                  aria-label="Email DOUGHZY bakehouse at hello@doughzy.cookies"
+                  className="block text-sm font-semibold text-[#362323] hover:text-[#855B5B] underline underline-offset-2 decoration-[#B4ADAD] hover:decoration-[#855B5B] truncate transition-colors"
+                >
                   hello@doughzy.cookies
-                </p>
+                </a>
               </div>
             </div>
             <button
               type="button"
               onClick={handleCopyEmail}
+              aria-label={
+                copied
+                  ? 'Copied hello@doughzy.cookies to clipboard'
+                  : 'Copy hello@doughzy.cookies email address'
+              }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEDAB5] border border-[#B4ADAD] text-xs font-medium text-[#362323] hover:border-[#855B5B] transition-colors shrink-0 cursor-pointer"
             >
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-[#855B5B]" />
-                  <span>Copied</span>
+                  <span>Copied email</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-[#855B5B]" />
-                  <span>Copy</span>
+                  <span>Copy email</span>
                 </>
               )}
             </button>
@@ -235,9 +236,10 @@ export const BakehouseInquiryModal: React.FC<BakehouseInquiryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close bakehouse contact window"
             className="text-xs font-semibold text-[#362323] hover:text-[#855B5B] cursor-pointer py-1 px-2"
           >
-            Close
+            Close window
           </button>
         </div>
       </div>

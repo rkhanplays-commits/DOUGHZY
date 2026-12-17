@@ -25,9 +25,40 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          const distIndex = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(distIndex)) {
+            const builtHtml = fs.readFileSync(distIndex, 'utf-8');
+            const indexWithCanonical = builtHtml.includes('rel="canonical"')
+              ? builtHtml
+              : builtHtml.replace(
+                  '</head>',
+                  '    <link rel="canonical" href="https://doughzy.cookies/" />\n    <meta name="robots" content="index, follow" />\n  </head>'
+                );
+            fs.writeFileSync(distIndex, indexWithCanonical, 'utf-8');
+
+            const notFoundHtml = builtHtml
+              .replace(/<link[^>]*rel=["']canonical["'][^>]*>\s*/gi, '')
+              .replace(/<meta[^>]*name=["']robots["'][^>]*>\s*/gi, '')
+              .replace(
+                /<title>[\s\S]*?<\/title>/i,
+                '<title>Oops! This Cookie Crumbled (404) — DOUGHZY Boutique</title>'
+              )
+              .replace(
+                /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+                '<meta name="description" content="This DOUGHZY page crumbled or could not be found. Return to our cookie boutique homepage to explore 12 warm small-batch flavours and bakery stories!" />'
+              )
+              .replace(
+                '</head>',
+                '    <meta name="robots" content="noindex, follow" />\n  </head>'
+              );
+            fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf-8');
+          }
         },
       },
     ],
+    build: {
+      cssMinify: true,
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

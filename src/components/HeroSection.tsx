@@ -3,7 +3,17 @@ import { HERO_IMAGE } from '../data/cookies';
 import { SafeCookieImage } from './SafeCookieImage';
 import { DoodleHeart, DoodleStar, DoodleUnderline, MiniCookieIcon } from './HandDrawnAccents';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onNavigate: (path: string) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
+
   return (
     <section
       id="home"
@@ -35,17 +45,20 @@ export const HeroSection: React.FC = () => {
 
             <div className="pt-2 flex flex-wrap items-center gap-6">
               <a
-                href="#our-cookies"
+                href="/our-cookies"
+                aria-label="Explore our 12 handmade cookie flavours"
+                onClick={(e) => handleLinkClick(e, '/our-cookies')}
                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#855B5B] text-[#EEDAB5] text-sm font-semibold tracking-wider hover:bg-[#362323] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#362323]"
               >
                 EXPLORE OUR COOKIES
               </a>
 
               <a
-                href="#bestsellers"
+                href="/bestsellers"
+                onClick={(e) => handleLinkClick(e, '/bestsellers')}
                 className="text-sm font-medium text-[#362323] hover:text-[#855B5B] underline underline-offset-4 decoration-[#B4ADAD] hover:decoration-[#855B5B] transition-colors whitespace-nowrap shrink-0 py-2"
               >
-                See what&apos;s warm today
+                Explore our bestselling cookies
               </a>
             </div>
 
@@ -68,9 +81,13 @@ export const HeroSection: React.FC = () => {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
                 <SafeCookieImage
                   src={HERO_IMAGE}
-                  alt="Chunky brown butter chocolate chip cookies stacked on a ceramic plate with a broken cookie revealing a gooey molten chocolate centre"
+                  alt="Stacked chocolate chip cookies on a ceramic plate with one broken open"
                   className="w-full h-full object-cover"
                   fallbackTitle="DOUGHZY Signature Stack"
+                  priority
+                  sizes="(max-width: 1024px) 92vw, 560px"
+                  width={800}
+                  height={600}
                 />
               </div>
 

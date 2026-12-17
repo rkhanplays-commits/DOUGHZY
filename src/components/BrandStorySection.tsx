@@ -15,9 +15,12 @@ export const BrandStorySection: React.FC = () => {
                 <div className="aspect-[3/4] overflow-hidden rounded-t-[130px] rounded-b-xl bg-[#E4CB9E]">
                   <SafeCookieImage
                     src={STORY_IMAGE}
-                    alt="Freshly baked chocolate chunk cookies cooling on parchment paper beside melted dark chocolate"
+                    alt="Fresh chocolate chunk cookies cooling on parchment beside melted dark chocolate"
                     className="w-full h-full object-cover"
                     fallbackTitle="Freshly Baked Daily"
+                    sizes="(max-width: 1024px) 88vw, 440px"
+                    width={600}
+                    height={800}
                   />
                 </div>
               </div>

@@ -75,9 +75,10 @@ export const AboutUsSection: React.FC = () => {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E]">
                 <SafeCookieImage
                   src={BROWN_BUTTER_IMAGE}
-                  alt="Thick golden brown butter chocolate chip cookie with sea salt on warm stoneware"
+                  alt="Thick brown butter chocolate chip cookie resting on a rustic stoneware plate"
                   className="w-full h-full object-cover"
                   fallbackTitle="DOUGHZY Bakehouse Classic"
+                  sizes="(max-width: 1024px) 92vw, 560px"
                 />
               </div>
               <div className="mt-3.5 px-1 flex items-center justify-between gap-4">

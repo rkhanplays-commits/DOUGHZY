@@ -66,14 +66,12 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ onSelect
 
               {/* Large Product Photography */}
               <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E4CB9E] mb-5">
-                {cookie.image && (
-                  <SafeCookieImage
-                    src={cookie.image}
-                    alt={`${cookie.name} bestseller cookie`}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    fallbackTitle={cookie.name}
-                  />
-                )}
+                <SafeCookieImage
+                  src={cookie.image}
+                  alt={cookie.imageAlt}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  fallbackTitle={cookie.name}
+                />
               </div>
 
               {/* Oversized Editorial Title + Price */}
@@ -94,13 +92,17 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ onSelect
                 {cookie.description}
               </p>
 
-              <button
-                type="button"
-                onClick={() => onSelectCookie(cookie)}
+              <a
+                href={`/our-cookies/${cookie.id}`}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onSelectCookie(cookie);
+                }}
                 className="self-start text-sm font-semibold text-[#855B5B] hover:text-[#362323] underline underline-offset-4 decoration-[#855B5B]/50 hover:decoration-[#362323] transition-colors cursor-pointer py-1"
               >
-                Peek inside the crumb →
-              </button>
+                Explore {cookie.name} →
+              </a>
             </article>
           ))}
         </div>
