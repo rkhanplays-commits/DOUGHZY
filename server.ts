@@ -4,6 +4,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import zlib from 'zlib';
 import { resolveRedirect, resolveRoute } from './src/utils/routes.ts';
+import {
+  generateRobotsTxt,
+  generateSitemapXml,
+  type LastmodDates,
+} from './src/utils/seoFiles.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -264,6 +269,46 @@ async function startServer() {
   app.disable('x-powered-by');
   const isProd = process.env.NODE_ENV === 'production';
   const port = Number(process.env.PORT) || 3000;
+
+  const getSourceLastmod = (): LastmodDates => {
+    const readIsoDate = (relPath: string): string => {
+      try {
+        const stat = fs.statSync(path.resolve(__dirname, relPath));
+        return stat.mtime.toISOString().slice(0, 10);
+      } catch {
+        return '2026-12-17';
+      }
+    };
+    return {
+      site: readIsoDate('index.html'),
+      menu: readIsoDate('src/data/cookies.ts'),
+      journal: readIsoDate('src/data/blogArticles.ts'),
+    };
+  };
+
+  app.get('/robots.txt', (req, res) => {
+    const origin = getCanonicalOrigin(req);
+    const body = generateRobotsTxt(origin);
+    res
+      .status(200)
+      .set({
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': isProd ? 'public, max-age=3600' : 'no-cache',
+      })
+      .send(body);
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const origin = getCanonicalOrigin(req);
+    const xml = generateSitemapXml(origin, getSourceLastmod());
+    res
+      .status(200)
+      .set({
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': isProd ? 'public, max-age=3600' : 'no-cache',
+      })
+      .send(xml);
+  });
 
   let vite: {
     middlewares: express.RequestHandler;

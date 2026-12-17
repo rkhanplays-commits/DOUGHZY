@@ -4,6 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {defineConfig} from 'vite';
+import {
+  generateRobotsTxt,
+  generateSitemapXml,
+  normalizeHttpsOrigin,
+  validateSeoArtifacts,
+} from './src/utils/seoFiles.ts';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -55,6 +61,45 @@ export default defineConfig(() => {
                 '    <meta name="robots" content="noindex, follow" />\n  </head>'
               );
             fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf-8');
+          }
+
+          const rawOrigin =
+            process.env.CANONICAL_ORIGIN ||
+            process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+            process.env.VERCEL_URL ||
+            process.env.APP_URL ||
+            'https://doughzy.cookies';
+          const canonicalOrigin = normalizeHttpsOrigin(rawOrigin);
+
+          const mtimeIso = (relPath: string): string => {
+            try {
+              return fs.statSync(path.resolve(rootDir, relPath)).mtime.toISOString().slice(0, 10);
+            } catch {
+              return '2026-12-17';
+            }
+          };
+
+          const lastmodDates = {
+            site: mtimeIso('index.html'),
+            menu: mtimeIso('src/data/cookies.ts'),
+            journal: mtimeIso('src/data/blogArticles.ts'),
+          };
+
+          const robotsTxt = generateRobotsTxt(canonicalOrigin);
+          const sitemapXml = generateSitemapXml(canonicalOrigin, lastmodDates);
+          const validation = validateSeoArtifacts(robotsTxt, sitemapXml, canonicalOrigin);
+
+          if (!validation.valid) {
+            throw new Error(`SEO artifact validation failed:\n${validation.errors.join('\n')}`);
+          }
+
+          fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
+          fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+          const publicDir = path.resolve(rootDir, 'public');
+          if (fs.existsSync(publicDir)) {
+            fs.writeFileSync(path.resolve(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
+            fs.writeFileSync(path.resolve(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
           }
         },
       },

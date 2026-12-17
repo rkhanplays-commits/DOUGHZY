@@ -1,0 +1,39 @@
+# DOUGHZY Cookie Boutique — Search Engine Crawler Policy
+
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+Allow: /src/assets/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /checkout/
+Disallow: /api/
+Disallow: /internal/
+Disallow: /404
+Disallow: /404.html
+
+User-agent: Bingbot
+Allow: /
+Allow: /assets/
+Allow: /src/assets/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /checkout/
+Disallow: /api/
+Disallow: /internal/
+Disallow: /404
+Disallow: /404.html
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /src/assets/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /checkout/
+Disallow: /api/
+Disallow: /internal/
+Disallow: /404
+Disallow: /404.html
+
+Sitemap: https://ais-dev-7ylaao3oh7gwy4hnech4gb-112123610470.asia-southeast1.run.app/sitemap.xml
